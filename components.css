@@ -1,0 +1,668 @@
+/* ==========================================================================
+   COMPONENTES UI MINIMALISTAS, CONTROLES TÁCTILES Y MÓDULOS IA
+   ========================================================================== */
+
+/* Superficie base (60% Blanco) */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Panel estructural verde (30% Verde) */
+.card-green-tint {
+  background-color: var(--color-green-soft);
+  border: 1px solid var(--color-green-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+/* Módulo de Inteligencia Artificial (10% Azul) */
+.card-ai {
+  background-color: var(--color-blue-soft);
+  border: 1.5px solid var(--color-blue-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-blue-accent);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+}
+
+/* Visibilidad del estado del sistema */
+.system-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  border: 1px solid var(--color-green-border);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-green-primary);
+}
+
+/* Botones estandarizados (Consistencia y Descubribilidad) */
+.btn-blue,
+.btn-green,
+.btn-outline,
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1.5px solid transparent;
+}
+
+.btn-blue {
+  background-color: var(--color-blue-accent);
+  color: #FFFFFF;
+}
+
+.btn-blue:hover {
+  background-color: var(--color-blue-dark);
+}
+
+.btn-green {
+  background-color: var(--color-green-primary);
+  color: #FFFFFF;
+}
+
+.btn-green:hover {
+  background-color: var(--color-green-dark);
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-text-muted);
+  background-color: var(--color-bg-subtle);
+}
+
+.btn-danger-outline {
+  background-color: #FFFFFF;
+  color: var(--color-danger);
+  border-color: #FCA5A5;
+}
+
+.btn-danger-outline:hover {
+  background-color: var(--color-danger-soft);
+}
+
+/* Inputs y Selects limpios */
+.input-control,
+.select-control {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  transition: border-color var(--transition-fast);
+}
+
+.input-control:focus,
+.select-control:focus {
+  outline: none;
+  border-color: var(--color-blue-accent);
+}
+
+/* ==========================================================================
+   SEGMENTO 1: RESIDENTES (Tarjetas de materiales y revelación progresiva)
+   ========================================================================== */
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-sm);
+}
+
+.material-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.material-card-btn:hover {
+  border-color: var(--color-green-primary);
+  transform: translateY(-1px);
+}
+
+.material-card-btn.selected {
+  background-color: var(--color-green-soft);
+  border-color: var(--color-green-primary);
+  color: var(--color-green-dark);
+}
+
+.material-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-green-soft);
+  color: var(--color-green-primary);
+  display: grid;
+  place-items: center;
+}
+
+.material-card-btn.selected .material-icon-circle {
+  background-color: var(--color-green-primary);
+  color: #FFFFFF;
+}
+
+.disclosure-panel {
+  margin-top: var(--space-md);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--color-green-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.two-col-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+
+.rule-box {
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.rule-box.yes {
+  background-color: var(--color-green-soft);
+  border: 1px solid var(--color-green-border);
+}
+
+.rule-box.no {
+  background-color: var(--color-danger-soft);
+  border: 1px solid #FECACA;
+}
+
+.rule-box ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.steps-list li {
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   SEGMENTO 2: ADMINISTRACIÓN (KPIs, Tablas, Barras de Acopio)
+   ========================================================================== */
+.kpi-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-green-primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.kpi-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.kpi-value {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin: 0.25rem 0;
+}
+
+.kpi-meta {
+  font-size: var(--text-xs);
+  color: var(--color-green-primary);
+  font-weight: 600;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.data-table th {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  padding: 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.data-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.badge-green {
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+}
+
+.badge-warn {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.badge-danger {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  margin: 0.5rem 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-green-primary);
+  transition: width 250ms ease;
+}
+
+.progress-fill.high {
+  background-color: var(--color-warning);
+}
+
+.progress-fill.critical {
+  background-color: var(--color-danger);
+}
+
+/* ==========================================================================
+   SEGMENTO 3: PERSONAL DE TRASLADO (Botones gigantes >= 56px, Cero Fricción)
+   ========================================================================== */
+.next-stop-hero {
+  background-color: #FFFFFF;
+  border: 2.5px solid var(--color-green-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+}
+
+.tactile-material-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.tactile-tile {
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  padding: 0.75rem;
+}
+
+.tactile-tile.active {
+  background-color: var(--color-green-soft);
+  border-color: var(--color-green-primary);
+  color: var(--color-green-dark);
+}
+
+.weight-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.btn-tactile {
+  min-height: 60px;
+  padding: 0.85rem 1.35rem;
+  font-family: inherit;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 2px solid transparent;
+  transition: transform 100ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+.weight-input-xl {
+  min-height: 60px;
+  width: 120px;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid var(--color-text-primary);
+  border-radius: var(--radius-md);
+}
+
+.field-actions-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.85rem;
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .field-actions-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   CHATBOT IA FLOTANTE (10% AZUL)
+   ========================================================================== */
+.ai-chat-wrapper {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+}
+
+.ai-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--color-blue-accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.85rem 1.3rem;
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+
+.ai-fab:hover {
+  background-color: var(--color-blue-dark);
+}
+
+.ai-chat-panel {
+  width: min(380px, calc(100vw - 2rem));
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-blue-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-chat-header {
+  background-color: var(--color-blue-accent);
+  color: #FFFFFF;
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-chat-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ai-chat-title .ai-badge {
+  background-color: #FFFFFF;
+  color: var(--color-blue-accent);
+}
+
+.ai-chat-title small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.icon-btn-light,
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.icon-btn-light {
+  color: #FFFFFF;
+}
+
+.ai-chat-messages {
+  padding: 0.9rem;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background-color: var(--color-bg-subtle);
+}
+
+.chat-msg {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  max-width: 88%;
+}
+
+.chat-msg.bot {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-blue-border);
+  align-self: flex-start;
+}
+
+.chat-msg.user {
+  background-color: var(--color-blue-accent);
+  color: #FFFFFF;
+  align-self: flex-end;
+}
+
+.ai-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+}
+
+.chip-btn {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  border: 1px solid var(--color-blue-border);
+  border-radius: var(--radius-full);
+  padding: 0.28rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-chat-form {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.65rem;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+}
+
+.ai-chat-form input {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+  font-family: inherit;
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   MODAL DE CONFIRMACIÓN Y TOAST CON DESHACER (Prevención de errores)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 80;
+}
+
+.modal-card {
+  width: min(540px, 100%);
+  background-color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.65rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.modal-body {
+  padding: 1rem 0;
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(420px, calc(100vw - 2.5rem));
+}
+
+.toast {
+  background-color: var(--color-text-primary);
+  color: #FFFFFF;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  font-size: var(--text-sm);
+}
+
+.toast-undo-btn {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}

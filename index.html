@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciclo Urbano | Gestión Municipal-Vecinal de Residuos Aprovechables</title>
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body data-segment="residentes">
+  <!-- Barra superior enfocada: Identidad (30% Verde), Estado del Sistema y Selector de Segmento (10% Azul) -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Ciclo Urbano</h1>
+          <p class="brand-subtitle">Recuperación Municipal-Vecinal</p>
+        </div>
+      </div>
+
+      <!-- Visibilidad del estado del sistema en tiempo real -->
+      <div class="system-status-pill" id="global-status-pill" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="global-status-text">Sistema sincronizado • Servicio activo</span>
+      </div>
+
+      <!-- Navegación enfocada entre los 3 perfiles de usuario -->
+      <nav class="segment-switcher" aria-label="Selector de perfil de usuario">
+        <button type="button" class="segment-btn active" data-target="residentes" aria-pressed="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Residentes</span>
+        </button>
+        <button type="button" class="segment-btn" data-target="administracion" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Administración</span>
+        </button>
+        <button type="button" class="segment-btn" data-target="traslado" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <span>Traslado</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor principal dinámico -->
+  <main id="app-main" class="app-container" role="main"></main>
+
+  <!-- Asistente IA Emergente para Segmento 1: Residentes (10% Azul) -->
+  <div id="resident-ai-wrapper" class="ai-chat-wrapper">
+    <button type="button" id="ai-chat-toggle" class="ai-fab" aria-expanded="false" aria-controls="ai-chat-panel">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+        <circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>
+      </svg>
+      <span>Asistente IA</span>
+    </button>
+
+    <section id="ai-chat-panel" class="ai-chat-panel hidden" aria-label="Asistente virtual de Ciclo Urbano">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <span class="ai-badge">IA</span>
+          <div>
+            <strong>Guía Ciclo Urbano</strong>
+            <small>Dudas de materiales y horarios</small>
+          </div>
+        </div>
+        <button type="button" id="ai-chat-close" class="icon-btn-light" aria-label="Cerrar asistente">✕</button>
+      </div>
+
+      <div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite"></div>
+
+      <div class="ai-quick-prompts" id="ai-quick-prompts">
+        <button type="button" class="chip-btn" data-prompt="¿Puedo entregar una licuadora malograda?">¿Licuadora malograda?</button>
+        <button type="button" class="chip-btn" data-prompt="¿A qué hora pasan por Av. La Marina?">Horario Av. La Marina</button>
+        <button type="button" class="chip-btn" data-prompt="¿Cómo preparo el plástico y vidrio?">Preparar envases</button>
+      </div>
+
+      <form id="ai-chat-form" class="ai-chat-form">
+        <label for="ai-chat-input" class="sr-only">Escribe tu consulta</label>
+        <input type="text" id="ai-chat-input" placeholder="Ej. ¿Aceptan cajas de pizza o pilas?" autocomplete="off" required />
+        <button type="submit" class="btn-blue" aria-label="Enviar consulta">Enviar</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Modal reutilizable para prevención de errores y reportes -->
+  <div id="app-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Confirmación</h2>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones de estado con opción de deshacer -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="assertive"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

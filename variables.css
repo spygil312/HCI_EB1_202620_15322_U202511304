@@ -1,0 +1,62 @@
+/* ==========================================================================
+   TOKENS DE DISEÑO - CICLO URBANO
+   Regla cromática estricta: 60% Blanco | 30% Verde | 10% Azul
+   Tipografía fluida con clamp() y contraste accesible
+   ========================================================================== */
+
+:root {
+  /* 60% Blanco: Superficie dominante para lectura descansada */
+  --color-bg-main: #FFFFFF;
+  --color-bg-subtle: #F8FAFC;
+  --color-surface: #FFFFFF;
+
+  /* 30% Verde: Identidad ecológica, encabezados y estado operativo */
+  --color-green-primary: #15803D;
+  --color-green-dark: #166534;
+  --color-green-soft: #DCFCE7;
+  --color-green-border: #86EFAC;
+
+  /* 10% Azul: Acciones principales (CTA), foco activo y módulos de IA */
+  --color-blue-accent: #0369A1;
+  --color-blue-dark: #075985;
+  --color-blue-soft: #E0F2FE;
+  --color-blue-border: #7DD3FC;
+
+  /* Neutros para jerarquía textual y bordes minimalistas */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+
+  /* Estados semánticos de prevención de errores */
+  --color-warning: #B45309;
+  --color-warning-soft: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-soft: #FEE2E2;
+
+  /* Escala tipográfica fluida (Diseño Inclusivo) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --text-xs: clamp(0.78rem, 0.74rem + 0.15vw, 0.85rem);
+  --text-sm: clamp(0.88rem, 0.84rem + 0.2vw, 0.96rem);
+  --text-base: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.15rem, 1.08rem + 0.4vw, 1.35rem);
+  --text-xl: clamp(1.38rem, 1.24rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.7rem, 1.48rem + 1.1vw, 2.25rem);
+
+  /* Espaciado y radios */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 1.75rem;
+  --space-xl: 2.5rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Sombras sutiles para minimalismo limpio */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --transition-fast: 160ms ease;
+}
